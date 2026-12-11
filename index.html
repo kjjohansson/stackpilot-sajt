@@ -4,57 +4,88 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stackpilot</title>
-<meta name="description" content="Stackpilot">
+<meta name="description" content="Praktiska guider om affärssystem, ekonomi och cybersäkerhet för mindre företag.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'">
-<style>/* Hallmark | genre: editorial | theme: custom (papper, bläck, en grön signal) | shape: long document | signature: guiden själv, satt för läsning */
-/* critique: en läsande sida utan pynt; enda färgen är länkens gröna signal. */
-:root{--papper:#f6f4ee;--yta:#fffdf8;--black:#1b1a17;--dampad:#5b5850;--linje:#d8d2c4;--signal:#1d5c47;--signal-djup:#123f30;
---rubrik:Charter,'Bitstream Charter','Sitka Text',Cambria,Georgia,serif;--text:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
---matt:42rem;--bredd:68rem}
+<style>/* Hallmark | genre: utility | theme: custom (kall snö, skog, markeringsgul) | shape: landing + long document | signature: checklistan i hjälten */
+/* critique: en färgstark sak (checklistan), allt runt den lugnt; guiderna satta för läsning. */
+:root{--sno:#f4f7f6;--yta:#ffffff;--black:#15211d;--dampad:#56635e;--linje:#d5dfdb;--skog:#1d5c47;--skog-djup:#0f3d2e;--skog-ljus:#e3efe9;
+--markor:#f2c230;--fot-text:#cfe2da;--vit:#ffffff;
+--text:'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;--rubrik:'Segoe UI Variable Display','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+--matt:44rem;--bredd:72rem}
 html,body{overflow-x:clip}
 *{box-sizing:border-box}
-body{margin:0;background:var(--papper);color:var(--black);font-family:var(--text);font-size:1.0625rem;line-height:1.65}
+body{margin:0;background:var(--sno);color:var(--black);font-family:var(--text);font-size:1.0625rem;line-height:1.65}
+a{color:var(--skog);text-underline-offset:.2em}
+a:hover{color:var(--skog-djup)}
+a:focus-visible{outline:3px solid var(--markor);outline-offset:3px;border-radius:2px}
 .ram{max-width:var(--bredd);margin:0 auto;padding:0 1.5rem}
-header.topp{border-bottom:1px solid var(--linje)}
-header.topp .ram{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding-top:1.1rem;padding-bottom:1.1rem}
-.ordmarke{font-family:var(--rubrik);font-size:1.35rem;color:var(--black);text-decoration:none}
-nav a{color:var(--dampad);text-decoration:none;margin-left:1.25rem}
+header.topp{background:var(--yta);border-bottom:1px solid var(--linje)}
+header.topp .ram{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:1rem;padding-bottom:1rem}
+.ordmarke{display:flex;align-items:center;gap:.6rem;font-family:var(--rubrik);font-weight:700;font-size:1.25rem;color:var(--black);text-decoration:none}
+.ordmarke svg{flex:none}
+.logo-yta{fill:var(--skog)}
+.logo-linje{stroke:var(--markor)}
+nav a{color:var(--dampad);text-decoration:none;margin-left:1.5rem;font-weight:500}
 nav a:hover{color:var(--black)}
-main{max-width:var(--matt);margin:0 auto;padding:2.5rem 1.5rem 4rem}
-h1,h2,h3{font-family:var(--rubrik);font-weight:600;color:var(--black);line-height:1.2;overflow-wrap:break-word;min-width:0}
-h1{font-size:clamp(2rem,4vw + 1rem,3rem);margin:0 0 1rem}
-h2{font-size:1.6rem;margin:2.5rem 0 .75rem}
-h3{font-size:1.25rem;margin:2rem 0 .5rem}
-a{color:var(--signal);text-underline-offset:.18em}
-a:hover{color:var(--signal-djup)}
-a:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+h1,h2,h3{font-family:var(--rubrik);color:var(--black);line-height:1.2;overflow-wrap:break-word;min-width:0}
+main.las{max-width:var(--matt);margin:0 auto;padding:2.75rem 1.5rem 4.5rem}
+main.las h1{font-weight:800;font-size:clamp(2rem,3vw + 1rem,2.9rem);line-height:1.1;margin:0 0 1rem}
+main.las h2{font-weight:700;font-size:1.55rem;margin:2.75rem 0 .75rem}
+main.las h3{font-weight:700;font-size:1.2rem;margin:2rem 0 .5rem}
+main.las ol li,main.las ul li{margin:.35rem 0}
 table{border-collapse:collapse;width:100%;margin:1.5rem 0;font-size:.95rem;background:var(--yta)}
 th,td{border-bottom:1px solid var(--linje);padding:.55rem .7rem;text-align:left;vertical-align:top}
 th{font-weight:600}
-code{font-size:.92em;background:var(--yta);padding:.1em .3em;border:1px solid var(--linje)}
+code{font-size:.92em;background:var(--yta);padding:.1em .3em;border:1px solid var(--linje);border-radius:3px}
 .granskare{color:var(--dampad);font-size:.95rem;margin-top:-.25rem}
-.hjalte{padding:2rem 0 2.5rem;border-bottom:1px solid var(--linje)}
-.hjalte h1{font-size:clamp(2.4rem,5vw + 1rem,3.8rem);max-width:14ch}
-.hjalte p{font-size:1.2rem;color:var(--dampad);max-width:34rem;margin:0 0 1.5rem}
-.knapp{display:inline-block;background:var(--signal);color:var(--yta);padding:.75rem 1.2rem;text-decoration:none;border-radius:2px}
-.knapp:hover{background:var(--signal-djup);color:var(--yta)}
-.guider{list-style:none;padding:0;margin:0}
-.guider li{padding:1.25rem 0;border-bottom:1px solid var(--linje)}
-.guider a{font-family:var(--rubrik);font-size:1.3rem;text-decoration:none}
-.guider p{margin:.35rem 0 0;color:var(--dampad)}
-footer.fot{border-top:1px solid var(--linje);color:var(--dampad);font-size:.95rem}
-footer.fot .ram{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding-top:2rem;padding-bottom:3rem}
-footer.fot a{color:var(--dampad);margin-right:1.25rem}
+.hjalte{padding:4rem 0 4.5rem}
+.hjalte .ram{display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center}
+.hjalte .ram.ensam{grid-template-columns:1fr}
+.hjalte h1{font-weight:800;font-size:clamp(2.6rem,4.2vw + 1rem,4.6rem);line-height:1.02;margin:0 0 1.25rem;max-width:12ch}
+.hjalte p{font-size:1.2rem;color:var(--dampad);max-width:32rem;margin:0 0 2rem}
+.knapp{display:inline-block;background:var(--skog);color:var(--vit);padding:.85rem 1.4rem;border-radius:6px;font-weight:600;text-decoration:none}
+.knapp:hover{background:var(--skog-djup);color:var(--vit)}
+.lista{background:var(--yta);border:1px solid var(--linje);border-radius:14px;padding:1.6rem 1.75rem 1.4rem}
+.lista h2{font-size:1.05rem;font-weight:700;margin:0 0 .2rem}
+.lista .under{color:var(--dampad);font-size:.92rem;margin:0 0 1.1rem}
+.lista ol{list-style:none;margin:0;padding:0}
+.lista li{display:grid;grid-template-columns:1.9rem 1fr;gap:.8rem;align-items:center;padding:.65rem 0;border-top:1px solid var(--linje);font-weight:600}
+.nr{width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;background:var(--markor);color:var(--black);font-size:.9rem;font-weight:700}
+.lista .mer{color:var(--dampad);font-size:.92rem;margin:.6rem 0 0}
+.lista .lank{display:inline-block;margin-top:1rem;font-weight:600}
+.omraden{background:var(--yta);border-top:1px solid var(--linje);border-bottom:1px solid var(--linje);padding:3.5rem 0}
+.omraden h2,.guider h2{font-weight:700;font-size:1.7rem;margin:0 0 1.5rem}
+.tre{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+.tre h3{font-size:1.1rem;margin:.9rem 0 .35rem}
+.tre p{margin:0;color:var(--dampad)}
+.ikon{width:2.75rem;height:2.75rem;border-radius:10px;background:var(--skog-ljus);display:grid;place-items:center;color:var(--skog)}
+.guider{padding:3.5rem 0 4.5rem}
+.guide{display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:baseline;padding:1.4rem 0;border-top:1px solid var(--linje)}
+.guide:last-child{border-bottom:1px solid var(--linje)}
+.guide a{font-family:var(--rubrik);font-weight:650;font-size:1.3rem;color:var(--black);text-decoration:underline;text-decoration-color:var(--linje);text-decoration-thickness:2px;text-underline-offset:.25em;line-height:1.3}
+.guide a:hover{color:var(--skog);text-decoration-color:var(--skog)}
+.guide p{margin:.35rem 0 0;color:var(--dampad);max-width:46rem}
+.datum{color:var(--dampad);font-size:.92rem;white-space:nowrap}
+footer.fot{background:var(--skog-djup);color:var(--fot-text);font-size:.95rem}
+footer.fot .ram{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding-top:2.25rem;padding-bottom:2.75rem}
+footer.fot a{color:var(--vit);margin-right:1.25rem}
 footer.fot p{margin:0}
+@media (max-width:52rem){
+.hjalte{padding:2.5rem 0 3rem}
+.hjalte .ram{grid-template-columns:1fr;gap:2.25rem}
+.tre{grid-template-columns:1fr;gap:1.75rem}
+.guide{grid-template-columns:1fr;gap:.3rem}
+nav a{margin-left:1rem}
+}
 </style>
 </head>
 <body>
-<header class="topp"><div class="ram"><a class="ordmarke" href="./">Stackpilot</a><nav><a href="./">Guider</a><a href="./om/">Om oss</a></nav></div></header>
+<header class="topp"><div class="ram"><a class="ordmarke" href="./"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect class="logo-yta" width="28" height="28" rx="7"/><path class="logo-linje" d="M8 18.5h12M8 14h12M8 9.5h7" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Stackpilot</a><nav><a href="./#guider">Guider</a><a href="./om/">Om oss</a></nav></div></header>
 <main>
-<section class="hjalte"><h1>Fatta bättre systembeslut.</h1><p>Guider om affärssystem, ekonomi och cybersäkerhet, med källa till varje påstående.</p><a class="knapp" href="fortnox-prishojning-byta-bokforingsprogram/">Läs senaste guiden</a></section>
-<h2>Guider</h2>
-<ul class="guider"><li><a href="fortnox-prishojning-byta-bokforingsprogram/">Fortnox nya priser och Access: så byter du bokföringsprogram</a><p>Fortnox har nya paket och Access-avgift. Räkna på kostnaden för ditt aktiebolag och byt bokföringsprogram steg för steg, utan att tappa historik.</p></li><li><a href="byta-bokforingsprogram-sie/">Byta bokföringsprogram: SIE-fil, öppna poster och underlag</a><p>Steg för steg: exportera SIE 4, flytta öppna poster och ingående balanser och bevara underlag enligt bokföringslagen. För ekonomiansvariga.</p></li></ul>
+<section class="hjalte"><div class="ram"><div><h1>Byt system utan att tappa något.</h1><p>Praktiska guider för dig som ansvarar för ekonomin i ett mindre företag. Varje påstående har en källa du kan kontrollera.</p><a class="knapp" href="fortnox-prishojning-byta-bokforingsprogram/">Läs senaste guiden</a></div><div class="lista"><h2>Fortnox nya priser och Access: så byter du bokföringsprogram</h2><p class="under">Stegen i guiden</p><ol><li><span class="nr" aria-hidden="true">1</span>Ta reda på din egen prisändring</li><li><span class="nr" aria-hidden="true">2</span>Räkna på tre år</li><li><span class="nr" aria-hidden="true">3</span>Kontrollera vad som ingår för aktiebolag</li><li><span class="nr" aria-hidden="true">4</span>Välj tidpunkt</li><li><span class="nr" aria-hidden="true">5</span>Exportera ur Fortnox medan du har tillgång</li></ol><p class="mer">och 4 steg till</p><a class="lank" href="fortnox-prishojning-byta-bokforingsprogram/">Läs hela guiden</a></div></div></section>
+<section class="omraden"><div class="ram"><h2>Det här skriver vi om</h2><div class="tre"><div><span class="ikon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 4v16"/></svg></span><h3>Affärssystem</h3><p>Välja, byta och flytta data mellan bokförings- och affärssystem.</p></div><div><span class="ikon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><h3>Ekonomi</h3><p>Bokslut, moms och arkivering, förklarat med lagtext och myndigheternas egna sidor.</p></div><div><span class="ikon" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Cybersäkerhet</h3><p>Behörigheter, säkerhetskopior och bedrägerier som riktar sig mot ekonomifunktionen.</p></div></div></div></section>
+<section class="guider" id="guider"><div class="ram"><h2>Guider</h2><div class="guide"><div><a href="fortnox-prishojning-byta-bokforingsprogram/">Fortnox nya priser och Access: så byter du bokföringsprogram</a><p>Fortnox har nya paket och Access-avgift. Räkna på kostnaden för ditt aktiebolag och byt bokföringsprogram steg för steg, utan att tappa historik.</p></div><span class="datum">11 december 2026</span></div><div class="guide"><div><a href="byta-bokforingsprogram-sie/">Byta bokföringsprogram: SIE-fil, öppna poster och underlag</a><p>Steg för steg: exportera SIE 4, flytta öppna poster och ingående balanser och bevara underlag enligt bokföringslagen. För ekonomiansvariga.</p></div><span class="datum">11 december 2026</span></div></div></section>
 </main>
-<footer class="fot"><div class="ram"><p>Stackpilot, Fördelningsgatan 36, 633 51 Eskilstuna</p><p><a href="./om/">Om oss och kontakt</a><a href="./integritet/">Integritet</a></p></div></footer>
+<footer class="fot"><div class="ram"><p>Stackpilot, <a href="mailto:info@stackpilot.se">info@stackpilot.se</a></p><p><a href="./om/">Om oss och kontakt</a><a href="./integritet/">Integritet</a></p></div></footer>
 </body>
 </html>
