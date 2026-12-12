@@ -6,53 +6,131 @@
 <title>Integritet | Stackpilot</title>
 <meta name="description" content="Hur Stackpilot hanterar personuppgifter.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'">
-<style>/* Hallmark | genre: editorial | theme: custom (papper, bläck, en grön signal) | shape: long document | signature: guiden själv, satt för läsning */
-/* critique: en läsande sida utan pynt; enda färgen är länkens gröna signal. */
-:root{--papper:#f6f4ee;--yta:#fffdf8;--black:#1b1a17;--dampad:#5b5850;--linje:#d8d2c4;--signal:#1d5c47;--signal-djup:#123f30;
---rubrik:Charter,'Bitstream Charter','Sitka Text',Cambria,Georgia,serif;--text:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
---matt:42rem;--bredd:68rem}
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<style>/* Hallmark | genre: utility | theme: custom (natt, neongrönt, ljusgrått) | shape: landing + long document | signature: terminalen i hjälten */
+/* critique: en färgstark sak (neongrönt på natt), allt där man läser lugnt och ljust; guiderna satta för läsning. */
+:root{--natt:#112529;--natt-djup:#0b1a1d;--neon:#5eff88;--neon-svag:rgba(94,255,136,.09);--neon-kant:rgba(94,255,136,.3);
+--pa-natt:#ddebe6;--pa-natt-dampad:#a9c2ba;--ljus:#f5f5f7;--yta:#ffffff;--black:#1d1d1f;--dampad:#55555b;--linje:#e1e1e6;
+--lank:#0b6b4a;--etikett:#e4e4ea;--vit:#ffffff;--skugga:rgba(0,0,0,.28);
+--text:'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;--rubrik:'Segoe UI Variable Display','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+--mono:ui-monospace,'Cascadia Mono',Consolas,'Courier New',monospace;
+--matt:44rem;--bredd:72rem}
 html,body{overflow-x:clip}
 *{box-sizing:border-box}
-body{margin:0;background:var(--papper);color:var(--black);font-family:var(--text);font-size:1.0625rem;line-height:1.65}
+body{margin:0;background:var(--ljus);color:var(--black);font-family:var(--text);font-size:1.0625rem;line-height:1.65}
+a{color:var(--lank);text-underline-offset:.2em}
+a:hover{color:var(--black)}
+a:focus-visible,input:focus-visible{outline:3px solid var(--neon);outline-offset:3px;border-radius:2px}
 .ram{max-width:var(--bredd);margin:0 auto;padding:0 1.5rem}
-header.topp{border-bottom:1px solid var(--linje)}
-header.topp .ram{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding-top:1.1rem;padding-bottom:1.1rem}
-.ordmarke{font-family:var(--rubrik);font-size:1.35rem;color:var(--black);text-decoration:none}
-nav a{color:var(--dampad);text-decoration:none;margin-left:1.25rem}
-nav a:hover{color:var(--black)}
-main{max-width:var(--matt);margin:0 auto;padding:2.5rem 1.5rem 4rem}
-h1,h2,h3{font-family:var(--rubrik);font-weight:600;color:var(--black);line-height:1.2;overflow-wrap:break-word;min-width:0}
-h1{font-size:clamp(2rem,4vw + 1rem,3rem);margin:0 0 1rem}
-h2{font-size:1.6rem;margin:2.5rem 0 .75rem}
-h3{font-size:1.25rem;margin:2rem 0 .5rem}
-a{color:var(--signal);text-underline-offset:.18em}
-a:hover{color:var(--signal-djup)}
-a:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+header.topp{background:var(--natt);color:var(--pa-natt);border-bottom:1px solid var(--neon-kant)}
+header.topp .ram{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1rem;padding-bottom:1rem}
+.ordmarke{display:flex;align-items:center;gap:.6rem;font-family:var(--rubrik);font-weight:700;font-size:1.25rem;color:var(--vit);text-decoration:none}
+.ordmarke:hover{color:var(--vit)}
+.ordmarke svg{flex:none}
+.logo-yta{fill:var(--natt-djup);stroke:var(--neon-kant);stroke-width:1}
+.logo-linje{stroke:var(--neon)}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1.4rem}
+nav a{color:var(--pa-natt);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--neon)}
+nav a[aria-current]{color:var(--neon);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.45em}
+nav a.pill{background:var(--neon);color:var(--natt);font-weight:700;padding:.4rem .95rem;border-radius:999px}
+nav a.pill:hover{background:var(--vit);color:var(--natt)}
+h1,h2,h3,h4{font-family:var(--rubrik);color:var(--black);line-height:1.2;overflow-wrap:break-word;min-width:0}
+main.las{max-width:var(--matt);margin:0 auto;padding:2.5rem 1.5rem 4.5rem;background:var(--yta)}
+main.las h1{font-weight:800;font-size:clamp(2rem,3vw + 1rem,2.9rem);line-height:1.08;margin:0 0 1rem}
+main.las h2{font-weight:700;font-size:1.55rem;margin:2.75rem 0 .75rem}
+main.las h3{font-weight:700;font-size:1.2rem;margin:2rem 0 .5rem}
+main.las ol li,main.las ul li{margin:.35rem 0}
+.brodsmula{font-family:var(--mono);font-size:.85rem;color:var(--dampad);margin:0 0 .75rem}
+.brodsmula a{color:var(--dampad)}
+.granskare{color:var(--dampad);font-size:.95rem;margin-top:-.25rem}
+.fakta{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1px;background:var(--linje);border:1px solid var(--linje);border-radius:10px;overflow:hidden;margin:1.25rem 0 2rem}
+.fakta div{background:var(--ljus);padding:.7rem .9rem}
+.fakta dt{font-family:var(--mono);font-size:.8rem;color:var(--dampad)}
+.fakta dd{margin:0;font-weight:700}
+.checklista{list-style:none;padding:.4rem 1.2rem;margin:1rem 0 1.5rem;background:var(--natt);color:var(--pa-natt);border-radius:12px}
+.checklista li{margin:0;padding:.65rem 0;border-top:1px solid var(--neon-svag)}
+.checklista li:first-child{border-top:0}
+.checklista label{display:grid;grid-template-columns:1.4rem minmax(0,1fr);gap:.7rem;align-items:start;cursor:pointer}
+.checklista input{accent-color:var(--neon);width:1.15rem;height:1.15rem;margin:.3rem 0 0}
+.checklista a{color:var(--neon)}
+.checklista code{background:var(--natt-djup);border-color:var(--neon-kant);color:var(--pa-natt)}
 table{border-collapse:collapse;width:100%;margin:1.5rem 0;font-size:.95rem;background:var(--yta)}
 th,td{border-bottom:1px solid var(--linje);padding:.55rem .7rem;text-align:left;vertical-align:top}
 th{font-weight:600}
-code{font-size:.92em;background:var(--yta);padding:.1em .3em;border:1px solid var(--linje)}
-.granskare{color:var(--dampad);font-size:.95rem;margin-top:-.25rem}
-.hjalte{padding:2rem 0 2.5rem;border-bottom:1px solid var(--linje)}
-.hjalte h1{font-size:clamp(2.4rem,5vw + 1rem,3.8rem);max-width:14ch}
-.hjalte p{font-size:1.2rem;color:var(--dampad);max-width:34rem;margin:0 0 1.5rem}
-.knapp{display:inline-block;background:var(--signal);color:var(--yta);padding:.75rem 1.2rem;text-decoration:none;border-radius:2px}
-.knapp:hover{background:var(--signal-djup);color:var(--yta)}
-.guider{list-style:none;padding:0;margin:0}
-.guider li{padding:1.25rem 0;border-bottom:1px solid var(--linje)}
-.guider a{font-family:var(--rubrik);font-size:1.3rem;text-decoration:none}
-.guider p{margin:.35rem 0 0;color:var(--dampad)}
-footer.fot{border-top:1px solid var(--linje);color:var(--dampad);font-size:.95rem}
-footer.fot .ram{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding-top:2rem;padding-bottom:3rem}
-footer.fot a{color:var(--dampad);margin-right:1.25rem}
+code{font-family:var(--mono);font-size:.9em;background:var(--ljus);padding:.1em .3em;border:1px solid var(--linje);border-radius:3px}
+.hjalte{background-color:var(--natt);color:var(--pa-natt);padding:3.5rem 0 4rem;
+background-image:linear-gradient(var(--neon-svag) 1px,transparent 1px),linear-gradient(90deg,var(--neon-svag) 1px,transparent 1px);background-size:56px 56px}
+.hjalte .ram{display:grid;grid-template-columns:1.35fr 1fr;gap:3rem;align-items:end}
+.kod{font-family:var(--mono);font-size:.9rem;color:var(--neon);margin:0}
+.hjalte h1{font-weight:800;font-size:clamp(2.3rem,3.6vw + 1rem,4.1rem);line-height:1.02;margin:.9rem 0 1.25rem;color:var(--vit)}
+.hjalte h1 em{font-style:normal;color:var(--neon)}
+.ingress{font-size:1.15rem;color:var(--pa-natt-dampad);max-width:32rem;margin:0 0 2rem}
+.knapp{display:inline-block;background:var(--neon);color:var(--natt);padding:.85rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none}
+.knapp:hover{background:var(--vit);color:var(--natt)}
+.terminal{background:var(--natt-djup);border:1px solid var(--neon-kant);border-radius:10px;padding:1.1rem 1.25rem;font-family:var(--mono);font-size:.9rem;line-height:1.75;color:var(--pa-natt);box-shadow:0 20px 40px var(--skugga)}
+.terminal p{margin:0}
+.terminal .prompt{color:var(--pa-natt-dampad)}
+.terminal ol{list-style:none;margin:.3rem 0 .4rem;padding:0}
+.terminal .bock{color:var(--neon);margin-right:.6rem}
+.terminal .mer{color:var(--pa-natt-dampad)}
+.terminal a{color:var(--neon);font-weight:700}
+.markor{display:inline-block;width:.55rem;height:1rem;background:var(--neon);vertical-align:-.15rem}
+.band{background:var(--neon);color:var(--natt);font-family:var(--mono);font-size:.9rem;font-weight:700}
+.band .ram{display:flex;flex-wrap:wrap;gap:.4rem 2.25rem;padding-top:.7rem;padding-bottom:.7rem}
+.guider{padding:3.5rem 0 4.5rem}
+.rubrikrad{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.guider h2{font-weight:800;font-size:2rem;margin:0}
+.antal{font-family:var(--mono);color:var(--dampad)}
+.grupp h3{font-family:var(--mono);font-size:.95rem;font-weight:500;color:var(--dampad);margin:2rem 0 .9rem}
+.kort{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem}
+.guide{background:var(--yta);border:1px solid var(--linje);border-radius:12px;padding:1.25rem 1.35rem}
+.etikett{display:inline-block;font-family:var(--mono);font-size:.78rem;font-weight:700;padding:.2rem .65rem;border-radius:999px;background:var(--etikett);color:var(--black)}
+.etikett.cyber{background:var(--natt);color:var(--neon)}
+.guide h4{font-size:1.2rem;font-weight:700;margin:.8rem 0 .45rem}
+.guide a{color:var(--black);text-decoration:underline;text-decoration-color:var(--linje);text-decoration-thickness:2px;text-underline-offset:.25em}
+.guide a:hover{color:var(--lank);text-decoration-color:var(--lank)}
+.guide p{margin:0;color:var(--dampad)}
+.guide .datum{font-family:var(--mono);font-size:.82rem;margin-top:.75rem}
+.tomt{color:var(--dampad)}
+footer.fot{background:var(--natt);color:var(--pa-natt-dampad);font-size:.95rem}
+footer.fot .ram{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;padding-top:2.25rem;padding-bottom:2.75rem}
+footer.fot b{display:block;font-family:var(--mono);font-size:.85rem;color:var(--vit);margin-bottom:.4rem}
+footer.fot a{display:block;color:var(--pa-natt)}
+footer.fot a:hover{color:var(--neon)}
 footer.fot p{margin:0}
+footer.fot p a{display:inline}
+@media (max-width:52rem){
+.hjalte{padding:2.5rem 0 3rem}
+.hjalte .ram{grid-template-columns:1fr;gap:2.25rem}
+footer.fot .ram{grid-template-columns:1fr 1fr}
+}
+@media (max-width:30rem){
+nav{gap:.3rem 1rem;font-size:.95rem}
+nav a.pill{display:none}
+}
+@media print{
+header.topp,footer.fot,.band{display:none}
+body,main.las{background:var(--yta)}
+.checklista{background:var(--yta);color:var(--black);border:1px solid var(--linje)}
+.checklista input{accent-color:var(--black)}
+}
 </style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stackpilot">
+<meta property="og:title" content="Integritet | Stackpilot">
+<meta property="og:description" content="Hur Stackpilot hanterar personuppgifter.">
+<meta property="og:url" content="https://stackpilot.se/integritet/">
+<meta property="og:image" content="https://stackpilot.se/delningsbild.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<header class="topp"><div class="ram"><a class="ordmarke" href="../">Stackpilot</a><nav><a href="../">Guider</a><a href="../om/">Om oss</a></nav></div></header>
-<main>
+<header class="topp"><div class="ram"><a class="ordmarke" href="../"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect class="logo-yta" x=".5" y=".5" width="27" height="27" rx="7"/><path class="logo-linje" d="M8 18.5h12M8 14h12M8 9.5h7" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Stackpilot</a><nav aria-label="Huvudmeny"><a href="../#cybersakerhet">Cybersäkerhet</a><a href="../#affarssystem">Affärssystem</a><a href="../om/">Om oss</a><a class="pill" href="../#guider">Alla guider</a></nav></div></header>
+<main class="las">
 <h1>Integritet</h1><p>Stackpilot ansvarar för behandlingen av personuppgifter på Stackpilot.</p><h2>Inga cookies och ingen spårning</h2><p>Sajten använder inga cookies, inga analysverktyg och inga skript, och den har inga formulär. Därför visas ingen cookieruta.</p><h2>Drift</h2><p>Sajten drivs via GitHub Pages. GitHub registrerar besökares IP-adress i tekniska loggar för att skydda tjänsten, enligt GitHubs integritetspolicy. Vi tar inte del av dessa loggar.</p><h2>Annonslänkar</h2><p>När du klickar på en annonslänk lämnar du sajten. Annonsören kan då sätta egna cookies enligt sin policy.</p><h2>E-post till oss</h2><p>Skriver du till info@stackpilot.se använder vi dina uppgifter för att svara dig, med stöd av vårt berättigade intresse. Vi sparar korrespondensen så länge den behövs för ärendet och tar sedan bort den.</p><h2>Dina rättigheter</h2><p>Du kan begära att få veta vilka uppgifter vi har om dig, få dem rättade eller raderade. Skriv till info@stackpilot.se. Du kan också klaga hos Integritetsskyddsmyndigheten (imy.se).</p>
 </main>
-<footer class="fot"><div class="ram"><p>Stackpilot, Fördelningsgatan 36, 633 51 Eskilstuna</p><p><a href="../om/">Om oss och kontakt</a><a href="../integritet/">Integritet</a></p></div></footer>
+<footer class="fot"><div class="ram"><div><b>Guider</b><a href="../#cybersakerhet">Cybersäkerhet</a><a href="../#affarssystem">Affärssystem</a></div><div><b>Stackpilot</b><a href="../om/">Om oss och kontakt</a><a href="../integritet/">Integritet</a></div><div><b>Kontakt</b><p>Stackpilot, <a href="mailto:info@stackpilot.se">info@stackpilot.se</a></p></div></div></footer>
 </body>
 </html>

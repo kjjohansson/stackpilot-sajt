@@ -7,84 +7,132 @@
 <meta name="description" content="Fortnox har nya paket och Access-avgift. Räkna på kostnaden för ditt aktiebolag och byt bokföringsprogram steg för steg, utan att tappa historik.">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<style>/* Hallmark | genre: utility | theme: custom (kall snö, skog, markeringsgul) | shape: landing + long document | signature: checklistan i hjälten */
-/* critique: en färgstark sak (checklistan), allt runt den lugnt; guiderna satta för läsning. */
-:root{--sno:#f4f7f6;--yta:#ffffff;--black:#15211d;--dampad:#56635e;--linje:#d5dfdb;--skog:#1d5c47;--skog-djup:#0f3d2e;--skog-ljus:#e3efe9;
---markor:#f2c230;--fot-text:#cfe2da;--vit:#ffffff;
+<style>/* Hallmark | genre: utility | theme: custom (natt, neongrönt, ljusgrått) | shape: landing + long document | signature: terminalen i hjälten */
+/* critique: en färgstark sak (neongrönt på natt), allt där man läser lugnt och ljust; guiderna satta för läsning. */
+:root{--natt:#112529;--natt-djup:#0b1a1d;--neon:#5eff88;--neon-svag:rgba(94,255,136,.09);--neon-kant:rgba(94,255,136,.3);
+--pa-natt:#ddebe6;--pa-natt-dampad:#a9c2ba;--ljus:#f5f5f7;--yta:#ffffff;--black:#1d1d1f;--dampad:#55555b;--linje:#e1e1e6;
+--lank:#0b6b4a;--etikett:#e4e4ea;--vit:#ffffff;--skugga:rgba(0,0,0,.28);
 --text:'Segoe UI Variable Text','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;--rubrik:'Segoe UI Variable Display','Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+--mono:ui-monospace,'Cascadia Mono',Consolas,'Courier New',monospace;
 --matt:44rem;--bredd:72rem}
 html,body{overflow-x:clip}
 *{box-sizing:border-box}
-body{margin:0;background:var(--sno);color:var(--black);font-family:var(--text);font-size:1.0625rem;line-height:1.65}
-a{color:var(--skog);text-underline-offset:.2em}
-a:hover{color:var(--skog-djup)}
-a:focus-visible{outline:3px solid var(--markor);outline-offset:3px;border-radius:2px}
+body{margin:0;background:var(--ljus);color:var(--black);font-family:var(--text);font-size:1.0625rem;line-height:1.65}
+a{color:var(--lank);text-underline-offset:.2em}
+a:hover{color:var(--black)}
+a:focus-visible,input:focus-visible{outline:3px solid var(--neon);outline-offset:3px;border-radius:2px}
 .ram{max-width:var(--bredd);margin:0 auto;padding:0 1.5rem}
-header.topp{background:var(--yta);border-bottom:1px solid var(--linje)}
-header.topp .ram{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-top:1rem;padding-bottom:1rem}
-.ordmarke{display:flex;align-items:center;gap:.6rem;font-family:var(--rubrik);font-weight:700;font-size:1.25rem;color:var(--black);text-decoration:none}
+header.topp{background:var(--natt);color:var(--pa-natt);border-bottom:1px solid var(--neon-kant)}
+header.topp .ram{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1rem;padding-bottom:1rem}
+.ordmarke{display:flex;align-items:center;gap:.6rem;font-family:var(--rubrik);font-weight:700;font-size:1.25rem;color:var(--vit);text-decoration:none}
+.ordmarke:hover{color:var(--vit)}
 .ordmarke svg{flex:none}
-.logo-yta{fill:var(--skog)}
-.logo-linje{stroke:var(--markor)}
-nav a{color:var(--dampad);text-decoration:none;margin-left:1.5rem;font-weight:500}
-nav a:hover{color:var(--black)}
-h1,h2,h3{font-family:var(--rubrik);color:var(--black);line-height:1.2;overflow-wrap:break-word;min-width:0}
-main.las{max-width:var(--matt);margin:0 auto;padding:2.75rem 1.5rem 4.5rem}
-main.las h1{font-weight:800;font-size:clamp(2rem,3vw + 1rem,2.9rem);line-height:1.1;margin:0 0 1rem}
+.logo-yta{fill:var(--natt-djup);stroke:var(--neon-kant);stroke-width:1}
+.logo-linje{stroke:var(--neon)}
+nav{display:flex;align-items:center;flex-wrap:wrap;gap:.4rem 1.4rem}
+nav a{color:var(--pa-natt);text-decoration:none;font-weight:500}
+nav a:hover{color:var(--neon)}
+nav a[aria-current]{color:var(--neon);font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.45em}
+nav a.pill{background:var(--neon);color:var(--natt);font-weight:700;padding:.4rem .95rem;border-radius:999px}
+nav a.pill:hover{background:var(--vit);color:var(--natt)}
+h1,h2,h3,h4{font-family:var(--rubrik);color:var(--black);line-height:1.2;overflow-wrap:break-word;min-width:0}
+main.las{max-width:var(--matt);margin:0 auto;padding:2.5rem 1.5rem 4.5rem;background:var(--yta)}
+main.las h1{font-weight:800;font-size:clamp(2rem,3vw + 1rem,2.9rem);line-height:1.08;margin:0 0 1rem}
 main.las h2{font-weight:700;font-size:1.55rem;margin:2.75rem 0 .75rem}
 main.las h3{font-weight:700;font-size:1.2rem;margin:2rem 0 .5rem}
 main.las ol li,main.las ul li{margin:.35rem 0}
+.brodsmula{font-family:var(--mono);font-size:.85rem;color:var(--dampad);margin:0 0 .75rem}
+.brodsmula a{color:var(--dampad)}
+.granskare{color:var(--dampad);font-size:.95rem;margin-top:-.25rem}
+.fakta{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1px;background:var(--linje);border:1px solid var(--linje);border-radius:10px;overflow:hidden;margin:1.25rem 0 2rem}
+.fakta div{background:var(--ljus);padding:.7rem .9rem}
+.fakta dt{font-family:var(--mono);font-size:.8rem;color:var(--dampad)}
+.fakta dd{margin:0;font-weight:700}
+.checklista{list-style:none;padding:.4rem 1.2rem;margin:1rem 0 1.5rem;background:var(--natt);color:var(--pa-natt);border-radius:12px}
+.checklista li{margin:0;padding:.65rem 0;border-top:1px solid var(--neon-svag)}
+.checklista li:first-child{border-top:0}
+.checklista label{display:grid;grid-template-columns:1.4rem minmax(0,1fr);gap:.7rem;align-items:start;cursor:pointer}
+.checklista input{accent-color:var(--neon);width:1.15rem;height:1.15rem;margin:.3rem 0 0}
+.checklista a{color:var(--neon)}
+.checklista code{background:var(--natt-djup);border-color:var(--neon-kant);color:var(--pa-natt)}
 table{border-collapse:collapse;width:100%;margin:1.5rem 0;font-size:.95rem;background:var(--yta)}
 th,td{border-bottom:1px solid var(--linje);padding:.55rem .7rem;text-align:left;vertical-align:top}
 th{font-weight:600}
-code{font-size:.92em;background:var(--yta);padding:.1em .3em;border:1px solid var(--linje);border-radius:3px}
-.granskare{color:var(--dampad);font-size:.95rem;margin-top:-.25rem}
-.hjalte{padding:4rem 0 4.5rem}
-.hjalte .ram{display:grid;grid-template-columns:1.1fr .9fr;gap:3.5rem;align-items:center}
-.hjalte .ram.ensam{grid-template-columns:1fr}
-.hjalte h1{font-weight:800;font-size:clamp(2.6rem,4.2vw + 1rem,4.6rem);line-height:1.02;margin:0 0 1.25rem;max-width:12ch}
-.hjalte p{font-size:1.2rem;color:var(--dampad);max-width:32rem;margin:0 0 2rem}
-.knapp{display:inline-block;background:var(--skog);color:var(--vit);padding:.85rem 1.4rem;border-radius:6px;font-weight:600;text-decoration:none}
-.knapp:hover{background:var(--skog-djup);color:var(--vit)}
-.lista{background:var(--yta);border:1px solid var(--linje);border-radius:14px;padding:1.6rem 1.75rem 1.4rem}
-.lista h2{font-size:1.05rem;font-weight:700;margin:0 0 .2rem}
-.lista .under{color:var(--dampad);font-size:.92rem;margin:0 0 1.1rem}
-.lista ol{list-style:none;margin:0;padding:0}
-.lista li{display:grid;grid-template-columns:1.9rem 1fr;gap:.8rem;align-items:center;padding:.65rem 0;border-top:1px solid var(--linje);font-weight:600}
-.nr{width:1.9rem;height:1.9rem;border-radius:50%;display:grid;place-items:center;background:var(--markor);color:var(--black);font-size:.9rem;font-weight:700}
-.lista .mer{color:var(--dampad);font-size:.92rem;margin:.6rem 0 0}
-.lista .lank{display:inline-block;margin-top:1rem;font-weight:600}
-.omraden{background:var(--yta);border-top:1px solid var(--linje);border-bottom:1px solid var(--linje);padding:3.5rem 0}
-.omraden h2,.guider h2{font-weight:700;font-size:1.7rem;margin:0 0 1.5rem}
-.tre{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
-.tre h3{font-size:1.1rem;margin:.9rem 0 .35rem}
-.tre p{margin:0;color:var(--dampad)}
-.ikon{width:2.75rem;height:2.75rem;border-radius:10px;background:var(--skog-ljus);display:grid;place-items:center;color:var(--skog)}
+code{font-family:var(--mono);font-size:.9em;background:var(--ljus);padding:.1em .3em;border:1px solid var(--linje);border-radius:3px}
+.hjalte{background-color:var(--natt);color:var(--pa-natt);padding:3.5rem 0 4rem;
+background-image:linear-gradient(var(--neon-svag) 1px,transparent 1px),linear-gradient(90deg,var(--neon-svag) 1px,transparent 1px);background-size:56px 56px}
+.hjalte .ram{display:grid;grid-template-columns:1.35fr 1fr;gap:3rem;align-items:end}
+.kod{font-family:var(--mono);font-size:.9rem;color:var(--neon);margin:0}
+.hjalte h1{font-weight:800;font-size:clamp(2.3rem,3.6vw + 1rem,4.1rem);line-height:1.02;margin:.9rem 0 1.25rem;color:var(--vit)}
+.hjalte h1 em{font-style:normal;color:var(--neon)}
+.ingress{font-size:1.15rem;color:var(--pa-natt-dampad);max-width:32rem;margin:0 0 2rem}
+.knapp{display:inline-block;background:var(--neon);color:var(--natt);padding:.85rem 1.4rem;border-radius:999px;font-weight:700;text-decoration:none}
+.knapp:hover{background:var(--vit);color:var(--natt)}
+.terminal{background:var(--natt-djup);border:1px solid var(--neon-kant);border-radius:10px;padding:1.1rem 1.25rem;font-family:var(--mono);font-size:.9rem;line-height:1.75;color:var(--pa-natt);box-shadow:0 20px 40px var(--skugga)}
+.terminal p{margin:0}
+.terminal .prompt{color:var(--pa-natt-dampad)}
+.terminal ol{list-style:none;margin:.3rem 0 .4rem;padding:0}
+.terminal .bock{color:var(--neon);margin-right:.6rem}
+.terminal .mer{color:var(--pa-natt-dampad)}
+.terminal a{color:var(--neon);font-weight:700}
+.markor{display:inline-block;width:.55rem;height:1rem;background:var(--neon);vertical-align:-.15rem}
+.band{background:var(--neon);color:var(--natt);font-family:var(--mono);font-size:.9rem;font-weight:700}
+.band .ram{display:flex;flex-wrap:wrap;gap:.4rem 2.25rem;padding-top:.7rem;padding-bottom:.7rem}
 .guider{padding:3.5rem 0 4.5rem}
-.guide{display:grid;grid-template-columns:1fr auto;gap:1.5rem;align-items:baseline;padding:1.4rem 0;border-top:1px solid var(--linje)}
-.guide:last-child{border-bottom:1px solid var(--linje)}
-.guide a{font-family:var(--rubrik);font-weight:650;font-size:1.3rem;color:var(--black);text-decoration:underline;text-decoration-color:var(--linje);text-decoration-thickness:2px;text-underline-offset:.25em;line-height:1.3}
-.guide a:hover{color:var(--skog);text-decoration-color:var(--skog)}
-.guide p{margin:.35rem 0 0;color:var(--dampad);max-width:46rem}
-.datum{color:var(--dampad);font-size:.92rem;white-space:nowrap}
-footer.fot{background:var(--skog-djup);color:var(--fot-text);font-size:.95rem}
-footer.fot .ram{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding-top:2.25rem;padding-bottom:2.75rem}
-footer.fot a{color:var(--vit);margin-right:1.25rem}
+.rubrikrad{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.guider h2{font-weight:800;font-size:2rem;margin:0}
+.antal{font-family:var(--mono);color:var(--dampad)}
+.grupp h3{font-family:var(--mono);font-size:.95rem;font-weight:500;color:var(--dampad);margin:2rem 0 .9rem}
+.kort{display:grid;grid-template-columns:repeat(auto-fit,minmax(17rem,1fr));gap:1rem}
+.guide{background:var(--yta);border:1px solid var(--linje);border-radius:12px;padding:1.25rem 1.35rem}
+.etikett{display:inline-block;font-family:var(--mono);font-size:.78rem;font-weight:700;padding:.2rem .65rem;border-radius:999px;background:var(--etikett);color:var(--black)}
+.etikett.cyber{background:var(--natt);color:var(--neon)}
+.guide h4{font-size:1.2rem;font-weight:700;margin:.8rem 0 .45rem}
+.guide a{color:var(--black);text-decoration:underline;text-decoration-color:var(--linje);text-decoration-thickness:2px;text-underline-offset:.25em}
+.guide a:hover{color:var(--lank);text-decoration-color:var(--lank)}
+.guide p{margin:0;color:var(--dampad)}
+.guide .datum{font-family:var(--mono);font-size:.82rem;margin-top:.75rem}
+.tomt{color:var(--dampad)}
+footer.fot{background:var(--natt);color:var(--pa-natt-dampad);font-size:.95rem}
+footer.fot .ram{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;padding-top:2.25rem;padding-bottom:2.75rem}
+footer.fot b{display:block;font-family:var(--mono);font-size:.85rem;color:var(--vit);margin-bottom:.4rem}
+footer.fot a{display:block;color:var(--pa-natt)}
+footer.fot a:hover{color:var(--neon)}
 footer.fot p{margin:0}
+footer.fot p a{display:inline}
 @media (max-width:52rem){
 .hjalte{padding:2.5rem 0 3rem}
 .hjalte .ram{grid-template-columns:1fr;gap:2.25rem}
-.tre{grid-template-columns:1fr;gap:1.75rem}
-.guide{grid-template-columns:1fr;gap:.3rem}
-nav a{margin-left:1rem}
+footer.fot .ram{grid-template-columns:1fr 1fr}
+}
+@media (max-width:30rem){
+nav{gap:.3rem 1rem;font-size:.95rem}
+nav a.pill{display:none}
+}
+@media print{
+header.topp,footer.fot,.band{display:none}
+body,main.las{background:var(--yta)}
+.checklista{background:var(--yta);color:var(--black);border:1px solid var(--linje)}
+.checklista input{accent-color:var(--black)}
 }
 </style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Stackpilot">
+<meta property="og:title" content="Fortnox nya priser och Access: så byter du bokföringsprogram">
+<meta property="og:description" content="Fortnox har nya paket och Access-avgift. Räkna på kostnaden för ditt aktiebolag och byt bokföringsprogram steg för steg, utan att tappa historik.">
+<meta property="og:url" content="https://stackpilot.se/fortnox-prishojning-byta-bokforingsprogram/">
+<meta property="og:image" content="https://stackpilot.se/delningsbild.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
-<header class="topp"><div class="ram"><a class="ordmarke" href="../"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect class="logo-yta" width="28" height="28" rx="7"/><path class="logo-linje" d="M8 18.5h12M8 14h12M8 9.5h7" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Stackpilot</a><nav><a href="../#guider">Guider</a><a href="../om/">Om oss</a></nav></div></header>
+<header class="topp"><div class="ram"><a class="ordmarke" href="../"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect class="logo-yta" x=".5" y=".5" width="27" height="27" rx="7"/><path class="logo-linje" d="M8 18.5h12M8 14h12M8 9.5h7" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>Stackpilot</a><nav aria-label="Huvudmeny"><a href="../#cybersakerhet">Cybersäkerhet</a><a href="../#affarssystem" aria-current="true">Affärssystem</a><a href="../om/">Om oss</a><a class="pill" href="../#guider">Alla guider</a></nav></div></header>
 <main class="las">
+<p class="brodsmula"><a href="../">Stackpilot</a> / <a href="../#affarssystem">Affärssystem</a></p>
 <h1>Fortnox nya priser och Access: så byter du bokföringsprogram</h1>
 <p class="granskare">Granskad av Johan Johansson, Financial Controller. Publicerad 11 december 2026.</p>
+<dl class="fakta"><div><dt>Ämne</dt><dd>Affärssystem</dd></div><div><dt>Publicerad</dt><dd>11 december 2026</dd></div><div><dt>Källor</dt><dd>21 st</dd></div></dl>
 <p>Granskare: Johan, financial controller.</p>
 <p>Fortnox började sälja nya paket för företagare den 1 december 2026 [1], och Fortnox Access är en avgift som beror på antalet verifikationer [2]. Fortnox byrå-sida om Access anger att nyskapade klienter hos byråer betalar för Access från 1 maj 2026 och att faktureringen för vissa befintliga kunder börjar tidigast 1 oktober 2026 [2]. Den här guiden är till dig som ansvarar för ekonomin i ett litet aktiebolag och vill räkna på vad det kostar och veta hur ett byte går till. Du får Fortnox priser, tre alternativ (Accounted, Spiris och Bokio) med priser och nackdelar, Fortnox som jämförelse, och en lista över stegen i ett byte.</p>
 <p>Artikeln innehåller annonslänkar. Om du köper via dem kan sajten få ersättning. Det påverkar inte vilka alternativ vi tar med eller hur vi bedömer dem.</p>
@@ -134,6 +182,6 @@ nav a{margin-left:1rem}
 <h2>Källor</h2>
 <ol><li>Fortnox, Prislista (nya paket för företagare, utgående paket), https://www.fortnox.se/produkt/prislista, hämtad 2026-12-10</li><li>Fortnox, Fortnox Access för byråer (prisnivåer och faktureringsstart), https://www.fortnox.se/byra/fortnox-access, hämtad 2026-12-10</li><li>Fortnox, Fortnox Access (obligatorisk grund, uppsägning), https://www.fortnox.se/fortnox-access, hämtad 2026-12-10</li><li>EFN, Företagarnas ilska mot Fortnox: "Det luktar övermod" (artikel från 10 april 2026), https://efn.se/foretagarnas-ilska-mot-fortnox-det-luktar-overmod, hämtad 2026-12-10</li><li>Tidningen Balans, Kritiken mot Fortnox växer på nätet (artikel från 14 april 2026), https://tidningenbalans.se/nyheter/kritiken-mot-fortnox-vaxer-pa-natet/, hämtad 2026-12-10</li><li>EFN, Ny kritikstorm mot Fortnox: "Känner mig sårad" (artikel från 1 december 2026), https://efn.se/ny-kritikstorm-mot-fortnox-kanner-mig-sarad, hämtad 2026-12-10</li><li>Accounted, Priser, https://www.accounted.se/priser, hämtad 2026-12-10</li><li>Accounted, startsida, https://www.accounted.se/, hämtad 2026-12-10</li><li>Spiris, Prislista för företagare (Bokföring &amp; Fakturering), https://www.spiris.se/priser/prislista-foretagare, hämtad 2026-12-10</li><li>Spiris, Nyhetsrum: Visma Spcs är nu Spiris, https://www.spiris.se/nyhetsrum/visma-spcs-ar-nu-spiris, hämtad 2026-12-10</li><li>Spiris, Byt från Fortnox till Spiris, https://www.spiris.se/support/kom-igang/dataflytt/byt-fran-fortnox-till-spiris, hämtad 2026-12-10</li><li>Bokio, Priser, https://www.bokio.se/priser, hämtad 2026-12-10</li><li>Sveriges riksdag, Bokföringslag (1999:1078), 7 kap. 2 §, https://data.riksdagen.se/dokument/sfs-1999-1078.text, hämtad 2026-12-10</li><li>SIE-gruppen, SIE-formatet (SIE typ 1–4), https://sie.se/format-en/, hämtad 2026-12-10</li><li>Fortnox, Företagsguide: SIE-fil (ekonomisk ordlista), https://www.fortnox.se/fortnox-foretagsguide/ekonomisk-ordlista/sie-fil, hämtad 2026-12-10</li><li>Accounted, Migrera från Fortnox (publicerad 2026-05-12, uppdaterad 2026-10-22 enligt sidan), https://www.accounted.se/blogg/migrera-fran-fortnox, hämtad 2026-12-10</li><li>Accounted, Byt från Fortnox, https://www.accounted.se/byt/fortnox, hämtad 2026-12-10</li><li>Spiris, Supportsida: import av bokföringsdata (SIE), https://support.spiris.se/bokforing/en-se/content/online-help/settings-import-export-accounting-data-import.htm, hämtad 2026-12-10</li><li>Bokio, Importera kund- och leverantörsreskontra med ingående balanser, https://www.bokio.se/hjalp/komma-igang/importera-bokforing/importera-kund-och-leverantorsreskontra-med-ingaende-balanser/, hämtad 2026-12-10</li><li>Bokio, Kontrollera ingående balanser, https://www.bokio.se/hjalp/komma-igang/importera-bokforing/kontrollera-ingaende-balanser, hämtad 2026-12-10</li><li>Bokio, Kontroll av bokföring vid övergång till Bokio, https://www.bokio.se/hjalp/bokslut/bokslut/kontroll-av-bokforing-vid-overgang-till-bokio/, hämtad 2026-12-10</li></ol>
 </main>
-<footer class="fot"><div class="ram"><p>Stackpilot, <a href="mailto:info@stackpilot.se">info@stackpilot.se</a></p><p><a href="../om/">Om oss och kontakt</a><a href="../integritet/">Integritet</a></p></div></footer>
+<footer class="fot"><div class="ram"><div><b>Guider</b><a href="../#cybersakerhet">Cybersäkerhet</a><a href="../#affarssystem">Affärssystem</a></div><div><b>Stackpilot</b><a href="../om/">Om oss och kontakt</a><a href="../integritet/">Integritet</a></div><div><b>Kontakt</b><p>Stackpilot, <a href="mailto:info@stackpilot.se">info@stackpilot.se</a></p></div></div></footer>
 </body>
 </html>
