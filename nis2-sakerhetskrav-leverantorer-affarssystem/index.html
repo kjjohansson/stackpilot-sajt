@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Leverantörskrav vid byte av affärssystem: NIS2-checklista</title>
+<meta name="description" content="Checklista för ekonomichefen: vilka säkerhetskrav du kan ställa på leverantören av ett nytt affärssystem enligt cybersäkerhetslagen (NIS2).">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src 'self'">
+<style>/* Hallmark | genre: editorial | theme: custom (papper, bläck, en grön signal) | shape: long document | signature: guiden själv, satt för läsning */
+/* critique: en läsande sida utan pynt; enda färgen är länkens gröna signal. */
+:root{--papper:#f6f4ee;--yta:#fffdf8;--black:#1b1a17;--dampad:#5b5850;--linje:#d8d2c4;--signal:#1d5c47;--signal-djup:#123f30;
+--rubrik:Charter,'Bitstream Charter','Sitka Text',Cambria,Georgia,serif;--text:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+--matt:42rem;--bredd:68rem}
+html,body{overflow-x:clip}
+*{box-sizing:border-box}
+body{margin:0;background:var(--papper);color:var(--black);font-family:var(--text);font-size:1.0625rem;line-height:1.65}
+.ram{max-width:var(--bredd);margin:0 auto;padding:0 1.5rem}
+header.topp{border-bottom:1px solid var(--linje)}
+header.topp .ram{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding-top:1.1rem;padding-bottom:1.1rem}
+.ordmarke{font-family:var(--rubrik);font-size:1.35rem;color:var(--black);text-decoration:none}
+nav a{color:var(--dampad);text-decoration:none;margin-left:1.25rem}
+nav a:hover{color:var(--black)}
+main{max-width:var(--matt);margin:0 auto;padding:2.5rem 1.5rem 4rem}
+h1,h2,h3{font-family:var(--rubrik);font-weight:600;color:var(--black);line-height:1.2;overflow-wrap:break-word;min-width:0}
+h1{font-size:clamp(2rem,4vw + 1rem,3rem);margin:0 0 1rem}
+h2{font-size:1.6rem;margin:2.5rem 0 .75rem}
+h3{font-size:1.25rem;margin:2rem 0 .5rem}
+a{color:var(--signal);text-underline-offset:.18em}
+a:hover{color:var(--signal-djup)}
+a:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+table{border-collapse:collapse;width:100%;margin:1.5rem 0;font-size:.95rem;background:var(--yta)}
+th,td{border-bottom:1px solid var(--linje);padding:.55rem .7rem;text-align:left;vertical-align:top}
+th{font-weight:600}
+code{font-size:.92em;background:var(--yta);padding:.1em .3em;border:1px solid var(--linje)}
+.granskare{color:var(--dampad);font-size:.95rem;margin-top:-.25rem}
+.hjalte{padding:2rem 0 2.5rem;border-bottom:1px solid var(--linje)}
+.hjalte h1{font-size:clamp(2.4rem,5vw + 1rem,3.8rem);max-width:14ch}
+.hjalte p{font-size:1.2rem;color:var(--dampad);max-width:34rem;margin:0 0 1.5rem}
+.knapp{display:inline-block;background:var(--signal);color:var(--yta);padding:.75rem 1.2rem;text-decoration:none;border-radius:2px}
+.knapp:hover{background:var(--signal-djup);color:var(--yta)}
+.guider{list-style:none;padding:0;margin:0}
+.guider li{padding:1.25rem 0;border-bottom:1px solid var(--linje)}
+.guider a{font-family:var(--rubrik);font-size:1.3rem;text-decoration:none}
+.guider p{margin:.35rem 0 0;color:var(--dampad)}
+footer.fot{border-top:1px solid var(--linje);color:var(--dampad);font-size:.95rem}
+footer.fot .ram{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;padding-top:2rem;padding-bottom:3rem}
+footer.fot a{color:var(--dampad);margin-right:1.25rem}
+footer.fot p{margin:0}
+</style>
+</head>
+<body>
+<header class="topp"><div class="ram"><a class="ordmarke" href="../">Stackpilot</a><nav><a href="../">Guider</a><a href="../om/">Om oss</a></nav></div></header>
+<main>
+<h1>Säkerhetskrav på leverantörer vid byte av affärssystem – checklista enligt cybersäkerhetslagen (NIS2)</h1>
+<p class="granskare">Granskad av Johan Johansson, Financial Controller. Publicerad 2026-12-12.</p>
+<p>Cybersäkerhetslagen (2025:1506) har gällt sedan 15 januari 2026 [1]. Den innehåller krav på säkerhet i leveranskedjan, och det gör ett byte av affärssystem till ett tillfälle att ställa säkerhetsfrågor till den nya leverantören. Den här guiden är till dig som är ekonomichef eller IT-chef och leder ett systembyte. Du får en checklista med frågor att ställa, och du ser vilka krav i lag och föreskrifter frågorna bygger på. Guiden avgör inte om ditt bolag omfattas av lagen och är ingen juridisk rådgivning.</p>
+<h2>Så använder du guiden</h2>
+<p>Checklistan innehåller två sorters frågor. Frågor märkta med en källhänvisning bygger på ett krav eller ett allmänt råd i regelverket. Frågor märkta "vår rekommendation" är våra egna förslag, utan stöd i någon bestämmelse. Du kan ställa båda sorterna även om ditt bolag inte omfattas av lagen.</p>
+<h2>Vad lagen kräver av den som köper systemet</h2>
+<p>Cybersäkerhetslagen genomför delvis EU:s NIS 2-direktiv [1]. Lagen gäller verksamhetsutövare. Det är bland annat företag i de sektorer som anges i bilaga 1 och 2 till direktivet, som är etablerade i Sverige och som storleksmässigt är medelstora eller större [1]. Verksamhetsutövarna finns enligt NCSC i 18 sektorer, och de ska själva bedöma om de omfattas [5].</p>
+<p>Den som omfattas ska vidta lämpliga och proportionella tekniska, driftsrelaterade och organisatoriska åtgärder [1]. Lagen räknar upp områden som åtgärderna minst ska täcka, och säkerhet i leveranskedjan är ett av dem [1]. Säkerhet vid förvärv, utveckling och underhåll av system är ett annat [1]. Ett nytt affärssystem berör båda.</p>
+<h2>Ledningens ansvar</h2>
+<p>Personerna i ledningen ska genomgå utbildning om säkerhetsåtgärder [1]. För bolag avser NCSC styrelsen och vd med ledning [5]. NCSC anger också att ledningen kan hållas ansvarig för överträdelser av verksamhetens säkerhetsåtgärder [5].</p>
+<p>För dig som ekonomichef betyder det att leverantörsvalet inte bara är en inköpsfråga. Vår bedömning är att du behöver kunna redovisa för styrelse och vd vilka säkerhetsfrågor som ställdes och vilka svar som kom.</p>
+<h2>Vad föreskrifterna säger om leverantörer</h2>
+<p>Myndigheten för civilt försvars föreskrifter och allmänna råd MCFFS 2026:11 beslutades den 15 juni 2026 och gäller sedan 1 oktober 2026 [3]. Transportstyrelsen skriver att en mer omfattande vägledning är planerad till årsskiftet 2026/2027 [6]. Texten nedan kan därför behöva uppdateras.</p>
+<p>Föreskrifterna är bindande. De allmänna råden är rekommendationer [3]. Det här säger 4 kap. [3]:</p>
+<ul><li><strong>1 §, förvärv och utkontraktering.</strong> Före förvärv av system eller utkontraktering av informationsbehandling ska verksamhetsutövaren bedöma och hantera riskerna. Verksamhetsutövaren ska säkerställa att de krav som ställs på den själv i föreskrifterna uppfylls av leverantören, utom i de fall där kravet måste uppfyllas av verksamhetsutövaren själv. Verksamhetsutövaren ska också bedöma om leverantören kan uppfylla kraven under hela avtalstiden.</li><li><strong>2 §, digitala leveranskedjor.</strong> Verksamhetsutövaren ska identifiera och hantera behov av kontinuitet i leveranskedjorna för hårdvara, programvara och information. Verksamhetsutövaren ska också identifiera och hantera behovet av att leverantörerna lämnar relevant information om sina underleverantörer, särskilt när alternativ saknas.</li><li><strong>3 §, certifierade produkter och tjänster.</strong> Verksamhetsutövaren ska identifiera och hantera behovet av att välja produkter, tjänster och processer som är certifierade enligt europeiska certifieringssystem för cybersäkerhet.</li><li><strong>4 §, avtal med leverantörer.</strong> Avtal ska säkerställa att lämpliga och proportionella säkerhetsåtgärder kan genomföras och upprätthållas över tid.</li></ul>
+<p>Till 4 § hör allmänna råd om vad ett avtal kan innehålla [3]:</p>
+<ul><li>kontaktuppgifter till leverantörens utsedda systemägare</li><li>krav på leverantörens cybersäkerhetskompetens</li><li>tidpunkt och sätt för incidentanmälan</li><li>hantering av risker från leverantörens underleverantörer</li><li>kontroll av hård- och programvara med avseende på skadlig kod före användning</li><li>uppföljning av leverantörens efterlevnad, med rätt att säga upp avtalet i förtid vid bristande efterlevnad</li><li>återlämning eller radering av verksamhetsutövarens information när avtalet upphör</li></ul>
+<h3>Måste leverantören själv omfattas?</h3>
+<p>Nej, inte automatiskt. NCSC skriver att en underleverantör som inte själv är verksamhetsutövare inte omfattas som egen organisation, men att kunden ändå kan ställa krav i linje med lagen och föreskrifterna [5]. För avtal som tecknas eller löper efter 1 oktober ska kraven föras vidare till leverantören, enligt NCSC [5]. Äldre avtal behöver enligt NCSC inte omförhandlas [5]. Föreskrifterna säger dessutom att verksamhetsutövaren för avtal som ingåtts före 1 oktober 2026 ska identifiera och hantera behovet av att lägga till säkerhetskrav där det går [3].</p>
+<h2>Incidenter: vem rapporterar till vem, och när</h2>
+<p>Det här avsnittet gäller bara dig som omfattas av lagen.</p>
+<p><strong>Anmälan av verksamheten.</strong> Den som omfattas ska anmäla sig till den myndighet regeringen bestämmer [1]. Enligt förordningen (2025:1507) 5 § görs anmälan till den gemensamma kontaktpunkten, och det är Försvarets radioanstalt (FRA) enligt 23 § [2].</p>
+<p><strong>Incidentrapporter.</strong> Enligt förordningen 6 § görs incidentrapporteringen till CSIRT-enheten, och det är FRA enligt 31 § [2]. NCSC beskriver rapporteringen som en rapport till NCSC i cyberportalen, som öppnade den 1 juli 2026 [4]. NCSC skickar rapporterna vidare till berörd tillsynsmyndighet [4]. Källorna beskriver alltså mottagaren på olika sätt. Kontrollera den aktuella rapporteringsvägen på NCSC:s webbplats innan du skriver in den i en rutin eller ett avtal.</p>
+<p><strong>Tillsynsmyndighet.</strong> Vilken myndighet som utövar tillsyn beror på sektor [2][5]. Förordningen 7 § anger tillsynsmyndighet per sektor [2]. Guiden pekar därför inte ut någon enskild myndighet.</p>
+<p><strong>Frister.</strong> För en betydande incident ska verksamhetsutövaren göra en första anmälan så snart det kan ske, och senast 24 timmar efter att den fick kännedom om incidenten [1]. Incidentanmälan ska enligt 2 kap. 6 § göras senast 72 timmar efter kännedom för verksamhetsutövare som inte tillhandahåller betrodda tjänster [1]. En slutrapport ska lämnas senast en månad efter incidentanmälan [1].</p>
+<p><strong>Betydande incident.</strong> NCSC anger två kategorier: en incident som orsakat eller kan orsaka allvarlig driftsstörning eller ekonomisk skada, och en incident som påverkat eller kan påverka andra fysiska eller juridiska personer [4]. De detaljerade kriterierna står i MCFFS 2026:8 [4].</p>
+<p><strong>Incident hos leverantören.</strong> NCSC skriver att en incident hos en leverantör kan behöva rapporteras av dig, beroende på vilka följder den får för dina tjänster [5]. Fristen på 24 timmar räknas från att du fick kännedom [1]. Vår bedömning är att leverantörens egen rapporteringstid därför bör avtalas så att den ryms väl inom din.</p>
+<h2>Checklista: frågor till leverantören av det nya affärssystemet</h2>
+<h3>Före valet</h3>
+<ul><li>[ ] Har vi bedömt riskerna med att köpa systemet och lägga ut driften eller informationsbehandlingen? [3]</li><li>[ ] Kan leverantören enligt vår bedömning uppfylla säkerhetskraven under hela avtalstiden? [3]</li><li>[ ] Vilka underleverantörer använder leverantören, till exempel för drift, hosting och support, och lämnar leverantören information om dem? [3]</li><li>[ ] Finns produkten eller tjänsten certifierad enligt ett europeiskt certifieringssystem för cybersäkerhet, och har vi bedömt om det behövs? [3]</li><li>[ ] Var lagras och behandlas bolagets ekonomidata, och av vem? (vår rekommendation)</li><li>[ ] Kan leverantören beskriva hur den hanterar säkerhetsuppdateringar och sårbarheter i produkten? (vår rekommendation)</li></ul>
+<h3>I avtalet</h3>
+<ul><li>[ ] Säkerställer avtalet att lämpliga och proportionella säkerhetsåtgärder kan genomföras och upprätthållas över tid? [3]</li><li>[ ] Får vi kontaktuppgifter till leverantörens utsedda systemägare? [3]</li><li>[ ] Finns krav på leverantörens cybersäkerhetskompetens? [3]</li><li>[ ] Anger avtalet när och hur leverantören ska anmäla incidenter, och ryms det inom vår egen rapporteringsfrist? [3][1]</li><li>[ ] Hur hanteras risker från leverantörens underleverantörer? [3]</li><li>[ ] Får vi följa upp leverantörens efterlevnad, och kan vi säga upp avtalet i förtid vid bristande efterlevnad? [3]</li><li>[ ] Finns kontroll av hård- och programvara med avseende på skadlig kod före användning? [3]</li><li>[ ] Vad gäller för information i systemet när avtalet upphör: återlämning eller radering? [3]</li><li>[ ] Får vi exportera all ekonomidata i ett öppet format, till exempel SIE, och när? (vår rekommendation)</li></ul>
+<h3>Under införandet</h3>
+<ul><li>[ ] Är en person hos oss utsedd som kontaktpunkt för leverantörens säkerhetsfrågor? (vår rekommendation)</li><li>[ ] Har styrelse och vd fått den utbildning om säkerhetsåtgärder som lagen kräver? [1]</li><li>[ ] Finns det dokumenterat vilka frågor vi ställde och vilka svar leverantören gav? (vår rekommendation)</li></ul>
+<h3>Vid drift och avslut</h3>
+<ul><li>[ ] Följer vi regelbundet upp att leverantören håller avtalade säkerhetskrav? (vår rekommendation)</li><li>[ ] Vet vi hur en incident hos leverantören når oss, och vem som bedömer om vi själva ska rapportera? [5]</li></ul>
+<h2>Så går du tillväga</h2>
+<ol><li>Ta reda på om ditt bolag omfattas av lagen. Det avgör du själv enligt NCSC [5], eventuellt med juridiskt stöd.</li><li>Använd checklistan som underlag i kravspecifikationen och i frågorna till leverantörerna.</li><li>Begär skriftliga svar från varje leverantör på samma frågor, så att du kan jämföra dem.</li><li>Lägg de krav ni kommer överens om i avtalet. Om bolaget omfattas, kontrollera mot 4 kap. i MCFFS 2026:11 [3].</li><li>Spara frågor, svar och beslut. Redovisa dem för styrelse och vd.</li><li>Kontrollera om ny vägledning har kommit innan du slutför avtalet. Transportstyrelsen skriver att en mer omfattande vägledning är planerad till årsskiftet 2026/2027 [6].</li></ol>
+<h2>Vad guiden inte avgör</h2>
+<p>Guiden avgör inte om ditt bolag eller din leverantör omfattas av cybersäkerhetslagen. Den ersätter inte juridisk rådgivning och inte myndigheternas egen vägledning. En mer omfattande vägledning är planerad till årsskiftet 2026/2027 [6]. Kontrollera alltid aktuell lydelse hos Sveriges riksdag och NCSC.</p>
+<h2>Sammanfattning</h2>
+<ul><li>Cybersäkerhetslagen gäller sedan 15 januari 2026 och nämner säkerhet i leveranskedjan och vid förvärv av system som områden för säkerhetsåtgärder [1].</li><li>Föreskrifterna MCFFS 2026:11 (i kraft 1 oktober 2026) ställer krav på riskbedömning före förvärv, på avtal med leverantörer och på information om underleverantörer [3].</li><li>En leverantör omfattas inte automatiskt av lagen, men kunden kan ställa krav [5].</li><li>Mottagare av anmälan och incidentrapporter beskrivs olika i förordningen och på NCSC:s sidor. Kontrollera aktuell rapporteringsväg [2][4].</li><li>Använd checklistan för att få skriftliga svar från varje leverantör, och dokumentera dem för ledningen.</li></ul>
+<h2>Källor</h2>
+<ol><li>Sveriges riksdag, Cybersäkerhetslag (2025:1506), https://data.riksdagen.se/dokument/sfs-2025-1506.html, hämtad 2026-12-12</li><li>Sveriges riksdag, Cybersäkerhetsförordning (2025:1507), https://www.riksdagen.se/sv/dokument-och-lagar/dokument/svensk-forfattningssamling/cybersakerhetsforordning-20251507_sfs-2025-1507/, hämtad 2026-12-12</li><li>Myndigheten för civilt försvar, MCFFS 2026:11 Föreskrifter och allmänna råd om säkerhetsåtgärder och ledningens utbildning för väsentliga och viktiga verksamhetsutövare (läst i återgivning på lagen.nu), https://lagen.nu/mcffs/2026:11, hämtad 2026-12-12</li><li>Nationellt cybersäkerhetscenter (NCSC), Incidentrapportering enligt cybersäkerhetslagen, https://www.ncsc.se/sv/radgivning-och-stod/cybersakerhetslagen-nis2/incidentrapportering-enligt-cybersakerhetslagen/, hämtad 2026-12-12</li><li>Nationellt cybersäkerhetscenter (NCSC), Frågor och svar om cybersäkerhetslagen, https://www.ncsc.se/sv/radgivning-och-stod/cybersakerhetslagen-nis2/fragor-och-svar-om-cybersakerhetslagen/, hämtad 2026-12-12</li><li>Transportstyrelsen, Säkerhetsåtgärder enligt cybersäkerhetslagen, https://www.transportstyrelsen.se/sv/om-oss/det-har-ar-transportstyrelsen/krisberedskap-och-sakerhet/cybersakerhet-nis2/aktuellt-inom-nis/sakerhetsatgarder-enligt-cybersakerhetslagen/, hämtad 2026-12-12</li></ol>
+</main>
+<footer class="fot"><div class="ram"><p>Stackpilot, Fördelningsgatan 36, 633 51 Eskilstuna</p><p><a href="../om/">Om oss och kontakt</a><a href="../integritet/">Integritet</a></p></div></footer>
+</body>
+</html>
